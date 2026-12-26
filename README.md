@@ -1,0 +1,1 @@
+# skladlink-for-1c
