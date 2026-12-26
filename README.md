@@ -1,78 +1,76 @@
 # Skladlink for 1C
 
-Плагин WordPress для обмена данными между WooCommerce и 1С по стандарту CommerceML 2: категории, товары, вариации, фото, цены, остатки и заказы.
+A WordPress plugin that exchanges WooCommerce data with 1C over CommerceML 2: categories, products, variations, photos, prices, stock and orders.
 
-*WordPress plugin that exchanges WooCommerce data with 1C over CommerceML. English description: [readme.txt](readme.txt).*
+Nothing has to be installed in 1C if its configuration can already exchange data with a website.
 
-Если ваша конфигурация 1С уже умеет обмениваться данными с сайтом, в самой 1С ничего устанавливать не нужно.
+## Features
 
-## Возможности
+**From 1C to the site**
 
-**Из 1С на сайт**
+- Product groups become categories, with the same nesting.
+- Products: name, SKU, description, categories, dimensions, weight and photos.
+- Characteristics (size, colour) become variations.
+- Prices, with a choice of the price type, and stock from all warehouses.
 
-- Группы товаров становятся категориями с той же вложенностью.
-- Товары: название, артикул, описание, категории, размеры, вес и фото.
-- Характеристики (размер, цвет) становятся вариациями.
-- Цены с выбором типа цены и остатки со всех складов.
+**From the site to 1C**
 
-**С сайта в 1С**
+- New and changed orders with products, delivery, fees and the client.
+- All orders, only orders of companies, or only orders chosen by hand.
+- An order stays in the queue until 1C confirms that it has received it.
 
-- Новые и изменённые заказы с товарами, доставкой, сборами и данными клиента.
-- На выбор: все заказы, только заказы компаний или только отмеченные вручную.
-- Заказ остаётся в очереди, пока 1С не подтвердит его получение.
+**Made for large catalogues**
 
-**Для больших каталогов**
+- Only real changes are saved, so a repeated exchange takes little time.
+- Long files are processed in parts, to stay within the time limits of the server.
+- A photo is uploaded again only when it has changed.
+- The page of the plugin shows what each exchange has done.
 
-- Сохраняются только реальные изменения, поэтому повторный обмен проходит быстро.
-- Длинные файлы обрабатываются частями, чтобы уложиться в ограничения сервера по времени.
-- Фото загружается повторно, только если оно изменилось.
-- На странице плагина видно, что сделал каждый обмен.
+## What the plugin does not do
 
-## Чего плагин не делает
+- It does not change orders on the site by documents from 1C.
+- It does not import the additional properties of products as attributes.
+- It does not send products from the site to 1C.
 
-- Не меняет заказы на сайте по документам из 1С.
-- Не загружает дополнительные реквизиты товаров как атрибуты.
-- Не отправляет товары с сайта в 1С.
+## Requirements
 
-## Требования
-
-- WordPress 6.9 или новее
-- PHP 8.1 или новее
+- WordPress 6.9 or later
+- PHP 8.1 or later
 - WooCommerce
 
-## Установка
+## Installation
 
-1. Установите и включите WooCommerce, затем этот плагин.
-2. Откройте **WooCommerce → Обмен с 1С**, задайте логин и длинный пароль из латинских букв и цифр.
-3. В 1С откройте настройки обмена с сайтом и укажите адрес с этой страницы, логин и пароль.
-4. Сделайте резервную копию сайта и проведите первый обмен, лучше всего на тестовой копии.
-5. После первого обмена выберите тип цены и включите отправку заказов.
+1. Install and activate WooCommerce, then this plugin.
+2. Open **WooCommerce → Exchange with 1C** and set a username and a long password of Latin letters and digits.
+3. In 1C, open the settings of the exchange with a website and enter the address shown on that page, the username and the password.
+4. Make a backup of the site and run the first exchange, preferably on a test copy of the site.
+5. After the first exchange choose the price type, then switch on sending orders.
 
-## Частые вопросы
+## FAQ
 
-**Товары на сайте уже есть. Они задвоятся?**
-Товары с тем же артикулом привяжутся к товарам 1С. Можно включить и привязку по точному названию. Остальные будут созданы заново.
+**I already have products on the site. Will they be duplicated?**
+Products with the same SKU are linked to the products of 1C. You can also turn on linking by the exact name. Products that match neither are created anew.
 
-**1С сообщает, что логин или пароль неверны.**
-Если они введены правильно, возможно, сервер не передаёт в PHP заголовок `Authorization`. Попросите хостинг включить его передачу.
+**1C says that the username or password is wrong.**
+If they are right, the server may not pass the `Authorization` header to PHP. Ask the hosting provider to turn this on.
 
-**1С получает заказы, но не создаёт документы.**
-Включите в настройках отправку каждого заказа как нового и неоплаченного. Настоящий статус останется в комментарии.
+**1C receives orders but does not create documents.**
+Turn on "Send every order as new and not paid" in the settings. The real status of the order is in the comment.
 
-**Что останется после удаления плагина?**
-Удаляются настройки и временные файлы. Товары, категории и фото остаются вместе со связями с 1С, как и отметки об отправке в заказах.
+**What stays when I delete the plugin?**
+The settings and temporary files are removed. The products, categories and photos stay, and so do their links with 1C and the marks of the orders sent to 1C.
 
-## Для разработчиков
+## For developers
 
-| Фильтр | Назначение |
+| Filter | Purpose |
 | --- | --- |
-| `skladlink_skip_product` | не загружать товар |
-| `skladlink_skip_offer` | не загружать цену и остаток |
-| `skladlink_is_company` | решить, что заказ сделан компанией |
-| `skladlink_order_document` | изменить документ заказа для 1С |
+| `skladlink_skip_product` | leave a product out |
+| `skladlink_skip_offer` | leave a price and stock out |
+| `skladlink_is_company` | decide whether an order is placed by a company |
+| `skladlink_order_document` | change the document of an order for 1C |
 
 ```php
-// Не загружать товары без артикула.
+// Leave out products without a SKU.
 add_filter(
 	'skladlink_skip_product',
 	fn( bool $skip, array $data ): bool => $skip || '' === $data['sku'],
@@ -81,8 +79,8 @@ add_filter(
 );
 ```
 
-## Лицензия
+## License
 
-[GPL-2.0-or-later](https://www.gnu.org/licenses/gpl-2.0.html). Автор: [Tim Djol](https://timdjol.com).
+[GPL-2.0-or-later](https://www.gnu.org/licenses/gpl-2.0.html). Author: [Tim Djol](https://timdjol.com).
 
-Плагин не связан с фирмой «1С». 1С — товарный знак правообладателя.
+This plugin is not affiliated with 1C Company. 1C is a trademark of its owner.
