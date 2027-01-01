@@ -10,7 +10,6 @@
  * Requires Plugins:     woocommerce
  * WC tested up to:      11.4
  * Text Domain:          skladlink-for-1c
- * Domain Path:          /languages
  * License:              GPL-2.0-or-later
  * License URI:          https://www.gnu.org/licenses/gpl-2.0.html
  *
